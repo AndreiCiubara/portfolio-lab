@@ -9,7 +9,10 @@ Portfolio construction built from the equations up: **Markowitz**, **Ledoit-Wolf
 paper. The repo also has a **walk-forward backtester** that tests them out of sample on
 58 years of US industry returns.
 
-![Growth of $1](docs/growth.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.svg">
+  <img alt="Growth of one dollar for 1/N, minimum variance, risk parity, maximum Sharpe, Black-Litterman and the market, drawn out of sample from 1959 to 2017; beside it the long-only efficient frontier of the twelve industries with the strategies' portfolios placed on it" src="docs/assets/hero-light.svg" width="100%">
+</picture>
 
 ## Results
 
@@ -117,6 +120,7 @@ cd portfolio-lab
 pip install -e ".[dev]"
 pytest
 python scripts/run_study.py        # rewrites docs/results.md and the figures
+python scripts/render_hero.py      # rewrites the animated figure at the top of this page
 ```
 
 ```python

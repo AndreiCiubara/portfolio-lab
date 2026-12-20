@@ -39,3 +39,4 @@ select = ["E", "F", "W", "I", "B", "UP", "NPY"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/test_data_and_style.py" = ["E501"]  # verbatim Ken French file excerpts
+"scripts/render_hero.py" = ["E501"]  # SVG markup: long attribute strings
