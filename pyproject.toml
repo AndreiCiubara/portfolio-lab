@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "portfolio-lab"
+version = "0.1.0"
+description = "Portfolio construction from first principles: Markowitz, Ledoit-Wolf shrinkage, Black-Litterman and risk parity, with a walk-forward backtester."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Andrei Vasile Ciubara" }]
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.24",
+  "pandas>=2.0",
+  "scipy>=1.10",
+  "cvxpy>=1.4",
+]
+
+[project.optional-dependencies]
+plots = ["matplotlib>=3.7"]
+dev = ["pytest>=7", "ruff==0.17.8", "scikit-learn>=1.3", "matplotlib>=3.7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+portfolio_lab = ["data/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "NPY"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_data_and_style.py" = ["E501"]  # verbatim Ken French file excerpts
